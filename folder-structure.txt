@@ -1,0 +1,50 @@
+project-root/
+│── node_modules/
+│── dist/                       # Compiled JavaScript (after build)
+│── src/                        # Main source code
+│   │── main.ts                  # Application entry point
+│   │── app.module.ts            # Root module
+│   │── app.controller.ts        # Root controller (example)
+│   │── app.service.ts           # Root service (example)
+│   │
+│   ├── config/                  # ✅ Configurations
+│   │   ├── database.config.ts   # DB connection settings
+│   │   └── env.config.ts        # Environment variables
+│   │
+│   ├── common/                  # ✅ Shared stuff (reusable)
+│   │   ├── decorators/          # Custom decorators
+│   │   ├── filters/             # Exception filters
+│   │   ├── guards/              # Auth guards (JWT, Roles)
+│   │   ├── interceptors/        # Logging, Transform, Timeout
+│   │   ├── middleware/          # Request middlewares
+│   │   └── pipes/               # Validation pipes
+│   │
+│   ├── modules/                 # ✅ Feature modules (DDD style)
+│   │   ├── auth/                # Authentication module
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.module.ts
+│   │   │   └── strategies/      # e.g. JWT, Google OAuth
+│   │   │
+│   │   ├── users/               # Users module
+│   │   │   ├── users.controller.ts
+│   │   │   ├── users.service.ts
+│   │   │   ├── users.module.ts
+│   │   │   └── entities/        # User entity/schema
+│   │   │
+│   │   └── transactions/        # Example module for your app
+│   │       ├── transactions.controller.ts
+│   │       ├── transactions.service.ts
+│   │       ├── transactions.module.ts
+│   │       └── entities/
+│   │
+│   └── utils/                   # Utility functions
+│       └── helpers.ts
+│
+│── test/                        # Unit & e2e tests
+│── .eslintrc.js                 # ESLint config
+│── .prettierrc                  # Prettier config
+│── nest-cli.json                # Nest CLI config
+│── tsconfig.json                # TypeScript config
+│── package.json
+│── .env                         # Environment variables
