@@ -1,50 +1,76 @@
 project-root/
 │── node_modules/
-│── dist/                       # Compiled JavaScript (after build)
-│── src/                        # Main source code
-│   │── main.ts                  # Application entry point
-│   │── app.module.ts            # Root module
-│   │── app.controller.ts        # Root controller (example)
-│   │── app.service.ts           # Root service (example)
+│── dist/
+│── src/
+│   │── main.ts
+│   │── app.module.ts
+│   │── app.controller.ts
+│   │── app.service.ts
 │   │
-│   ├── config/                  # ✅ Configurations
-│   │   ├── database.config.ts   # DB connection settings
-│   │   └── env.config.ts        # Environment variables
+│   ├── config/
+│   │   ├── database.config.ts
+│   │   ├── env.config.ts
+│   │   └── configuration.ts
 │   │
-│   ├── common/                  # ✅ Shared stuff (reusable)
-│   │   ├── decorators/          # Custom decorators
-│   │   ├── filters/             # Exception filters
-│   │   ├── guards/              # Auth guards (JWT, Roles)
-│   │   ├── interceptors/        # Logging, Transform, Timeout
-│   │   ├── middleware/          # Request middlewares
-│   │   └── pipes/               # Validation pipes
+│   ├── common/
+│   │   ├── decorators/
+│   │   │   └── get-user.decorator.ts
+│   │   ├── filters/
+│   │   │   └── all-exceptions.filter.ts
+│   │   ├── guards/
+│   │   │   ├── jwt-auth.guard.ts
+│   │   │   └── roles.guard.ts
+│   │   ├── interceptors/
+│   │   │   ├── transform.interceptor.ts
+│   │   │   └── logging.interceptor.ts
+│   │   ├── middleware/
+│   │   │   └── logger.middleware.ts
+│   │   ├── pipes/
+│   │   │   └── validation.pipe.ts
+│   │   └── interfaces/
+│   │       └── user-request.interface.ts
 │   │
-│   ├── modules/                 # ✅ Feature modules (DDD style)
-│   │   ├── auth/                # Authentication module
+│   ├── modules/
+│   │   ├── auth/
 │   │   │   ├── auth.controller.ts
 │   │   │   ├── auth.service.ts
 │   │   │   ├── auth.module.ts
-│   │   │   └── strategies/      # e.g. JWT, Google OAuth
+│   │   │   ├── dto/
+│   │   │   │   ├── login.dto.ts
+│   │   │   │   └── register.dto.ts
+│   │   │   └── strategies/
+│   │   │       └── jwt.strategy.ts
 │   │   │
-│   │   ├── users/               # Users module
+│   │   ├── users/
 │   │   │   ├── users.controller.ts
 │   │   │   ├── users.service.ts
 │   │   │   ├── users.module.ts
-│   │   │   └── entities/        # User entity/schema
+│   │   │   ├── entities/
+│   │   │   │   └── user.entity.ts
+│   │   │   └── dto/
+│   │   │       ├── create-user.dto.ts
+│   │   │       ├── update-user.dto.ts
+│   │   │       └── login-user.dto.ts
 │   │   │
-│   │   └── transactions/        # Example module for your app
+│   │   └── transactions/
 │   │       ├── transactions.controller.ts
 │   │       ├── transactions.service.ts
 │   │       ├── transactions.module.ts
-│   │       └── entities/
+│   │       ├── entities/
+│   │       │   └── transaction.entity.ts
+│   │       └── dto/
+│   │           ├── create-transaction.dto.ts
+│   │           ├── update-transaction.dto.ts
+│   │           └── transaction-query.dto.ts
 │   │
-│   └── utils/                   # Utility functions
-│       └── helpers.ts
+│   └── utils/
+│       ├── helpers.ts
+│       └── bcrypt.ts
 │
-│── test/                        # Unit & e2e tests
-│── .eslintrc.js                 # ESLint config
-│── .prettierrc                  # Prettier config
-│── nest-cli.json                # Nest CLI config
-│── tsconfig.json                # TypeScript config
+│── test/
+│── .env
+│── .eslintrc.js
+│── .prettierrc
+│── nest-cli.json
+│── tsconfig.json
 │── package.json
-│── .env                         # Environment variables

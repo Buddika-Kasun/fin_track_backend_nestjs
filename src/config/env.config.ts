@@ -1,9 +1,49 @@
-import dotenv from 'dotenv';
+import { plainToInstance } from 'class-transformer';
+import { IsEnum, IsNumber, IsString, validateSync } from 'class-validator';
 
-dotenv.config();
+enum Environment {
+  Development = 'development',
+  Production = 'production',
+  Test = 'test',
+}
 
-export const EnvConfig = {
-  mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/testdb',
-  port: process.env.PORT || 5000,
-  jwtSecret: process.env.JWT_SECRET || 'changeme',
-};
+class EnvironmentVariables {
+  @IsEnum(Environment)
+  NODE_ENV: Environment;
+
+  @IsNumber()
+  PORT: number;
+
+  @IsString()
+  MONGODB_URI: string;
+
+  @IsString()
+  DB_NAME: string;
+
+  @IsString()
+  JWT_SECRET: string;
+
+  @IsString()
+  JWT_ACCESS_EXPIRES_IN: string;
+
+  @IsString()
+  JWT_REFRESH_EXPIRES_IN: string;
+
+  @IsString()
+  CLIENT_URL: string;
+}
+
+export function validate(config: Record<string, unknown>) {
+  const validatedConfig = plainToInstance(EnvironmentVariables, config, {
+    enableImplicitConversion: true,
+  });
+  
+  const errors = validateSync(validatedConfig, {
+    skipMissingProperties: false,
+  });
+
+  if (errors.length > 0) {
+    throw new Error(errors.toString());
+  }
+  return validatedConfig;
+}
