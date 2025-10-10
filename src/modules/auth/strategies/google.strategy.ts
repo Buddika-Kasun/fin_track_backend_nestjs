@@ -23,12 +23,10 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       clientSecret,
       callbackURL,
       scope: ['email', 'profile'],
-      passReqToCallback: true, // Important for getting request in validate
     });
   }
 
   async validate(
-    request: any,
     accessToken: string,
     refreshToken: string,
     profile: any,
@@ -46,31 +44,11 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     };
 
     try {
-      // Check if we're in linking flow (has user in request)
-      const linkingUser = request.user;
-      
-      if (linkingUser) {
-        // Account linking flow - link Google to existing user
-        const canLink = await this.authService.canLinkGoogleAccount(
-          linkingUser.email, 
-          googleUser.email
-        );
-        
-        if (!canLink) {
-          return done(new Error('Google account email does not match your account email'));
-        }
-
-        const linkedUser = await this.authService.linkGoogleAccount(
-          linkingUser._id.toString(), 
-          googleUser
-        );
-        return done(null, linkedUser);
-      } else {
-        // Normal Google login flow
-        const validatedUser = await this.authService.validateOAuthUser(googleUser);
-        return done(null, validatedUser);
-      }
+      console.log(`🔐 Normal Google login for: ${googleUser.email}`);
+      const validatedUser = await this.authService.validateOAuthUser(googleUser);
+      return done(null, validatedUser);
     } catch (error) {
+      console.error('❌ Google OAuth validation error:', error.message);
       return done(error, false);
     }
   }

@@ -57,28 +57,24 @@ export class AuthController {
   @Get('google/callback')
   @UseGuards(AuthGuard('google'))
   async googleAuthRedirect(@Req() req: Request, @Res() res: Response) {
-    const tokens = await this.authService.googleLogin(req);
-    
-    const redirectUrl = `${process.env.CLIENT_URL}/oauth-success?access_token=${tokens.accessToken}&refresh_token=${tokens.refreshToken}`;
-    return res.redirect(redirectUrl);
-  }
-
-  // Google OAuth account linking (requires JWT auth)
-  @Get('google/link')
-  @UseGuards(JwtAuthGuard)
-  @UseGuards(AuthGuard('google'))
-  async googleLink(@Req() req: Request) {
-    // Initiates Google OAuth linking flow
-  }
-
-  @Get('google/link/callback')
-  @UseGuards(JwtAuthGuard)
-  @UseGuards(AuthGuard('google'))
-  async googleLinkRedirect(@Req() req: Request, @Res() res: Response) {
-    const tokens = await this.authService.googleLogin(req);
-    
-    const redirectUrl = `${process.env.CLIENT_URL}/profile?linked=true&access_token=${tokens.accessToken}&refresh_token=${tokens.refreshToken}`;
-    return res.redirect(redirectUrl);
+    try {
+      console.log('🔐 Google OAuth callback received');
+      
+      const tokens = await this.authService.googleLogin(req);
+      
+      // Successful login - redirect to frontend with tokens
+      const redirectUrl = `${process.env.CLIENT_URL}/callback?access_token=${tokens.accessToken}&refresh_token=${tokens.refreshToken}&expires_in=${tokens.expiresIn}`;
+      
+      console.log('✅ Google login successful, redirecting to frontend');
+      return res.redirect(redirectUrl);
+      
+    } catch (error) {
+      console.error('❌ Google OAuth error:', error.message);
+      
+      // Redirect to frontend with error information
+      const errorRedirectUrl = `${process.env.CLIENT_URL}/callback?error=auth_failed&message=${encodeURIComponent(error.message)}`;
+      return res.redirect(errorRedirectUrl);
+    }
   }
 
   @Get('profile')
@@ -88,11 +84,15 @@ export class AuthController {
       id: user._id,
       name: user.name,
       email: user.email,
+      googleMail: user.googleMail,
       role: user.role,
       avatar: user.avatar,
       provider: user.provider,
       hasPassword: !!user.password,
       hasGoogle: !!user.googleId,
+      isActive: user.isActive,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt,
     };
   }
 }

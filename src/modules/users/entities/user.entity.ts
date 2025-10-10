@@ -33,6 +33,9 @@ export class User {
   googleId: string;
 
   @Prop({ required: false })
+  googleMail: string;
+
+  @Prop({ required: false })
   avatar: string;
 
   @Prop({ 

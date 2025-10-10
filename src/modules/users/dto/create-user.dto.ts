@@ -21,5 +21,8 @@ export class CreateUserDto {
   googleId?: string;
 
   @IsString()
+  googleMail?: string;
+
+  @IsString()
   avatar?: string;
 }
