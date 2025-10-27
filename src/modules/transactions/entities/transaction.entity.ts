@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document, Schema as MongooseSchema } from 'mongoose';
+import { Document, Schema as MongooseSchema, Types } from 'mongoose';
 import { User } from '../../../modules/users/entities/user.entity';
 
 export type TransactionDocument = Transaction & Document;
@@ -9,38 +9,33 @@ export enum TransactionType {
   EXPENSE = 'expense',
 }
 
-export enum Category {
-  SALARY = 'salary',
-  FREELANCE = 'freelance',
-  INVESTMENT = 'investment',
-  FOOD = 'food',
-  TRANSPORT = 'transport',
-  ENTERTAINMENT = 'entertainment',
-  SHOPPING = 'shopping',
-  HEALTHCARE = 'healthcare',
-  BILLS = 'bills',
-  OTHER = 'other',
-}
-
 @Schema({ timestamps: true })
 export class Transaction {
+  _id: string;
+
+  @Prop({ required: true })
+  date: Date;
+
+  @Prop({ required: true })
+  time: string;
+
   @Prop({ required: true, enum: TransactionType })
   type: TransactionType;
 
   @Prop({ required: true })
   amount: number;
 
-  @Prop({ required: true })
+  @Prop({ required: false })
   description: string;
 
-  @Prop({ required: true, enum: Category })
-  category: Category;
+  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Settings', required: true })
+  category_id: Types.ObjectId;
 
-  @Prop({ required: true })
-  date: Date;
+  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Settings', required: true })
+  paymentMethod_id: Types.ObjectId; 
 
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', required: true })
-  user: User;
+  user_id: Types.ObjectId;
 }
 
 export const TransactionSchema = SchemaFactory.createForClass(Transaction);

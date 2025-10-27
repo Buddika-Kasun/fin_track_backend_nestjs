@@ -3,11 +3,12 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-//import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 //import { TransactionsModule } from './modules/transactions/transactions.module';
 import databaseConfig from './config/database.config';
 import { validate } from './config/env.config';
+import { UsersModule } from './modules/users/users.module';
+import { SettingsModule } from './modules/settings/settings.module';
 
 @Module({
   imports: [
@@ -24,8 +25,9 @@ import { validate } from './config/env.config';
       }),
       inject: [ConfigService],
     }),
-    //UsersModule,
+    UsersModule,
     AuthModule,
+    SettingsModule,
     //TransactionsModule,
   ],
   controllers: [AppController],

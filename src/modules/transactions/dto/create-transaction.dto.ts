@@ -1,6 +1,14 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsDate, IsString, IsMongoId } from 'class-validator';
-import { TransactionType, Category } from '../entities/transaction.entity';
+import { 
+  IsEnum, 
+  IsNotEmpty, 
+  IsNumber, 
+  IsString, 
+  IsMongoId, 
+  IsDate 
+} from 'class-validator';
 import { Type } from 'class-transformer';
+import { Types } from 'mongoose';
+import { TransactionType } from '../entities/transaction.entity';
 
 export class CreateTransactionDto {
   @IsNotEmpty()
@@ -16,8 +24,16 @@ export class CreateTransactionDto {
   description: string;
 
   @IsNotEmpty()
-  @IsEnum(Category)
-  category: Category;
+  @IsMongoId()
+  category_id: Types.ObjectId;
+
+  @IsNotEmpty()
+  @IsMongoId()
+  paymentMethod_id: Types.ObjectId;
+
+  @IsNotEmpty()
+  @IsMongoId()
+  user_id: Types.ObjectId;
 
   @IsNotEmpty()
   @Type(() => Date)
@@ -25,6 +41,6 @@ export class CreateTransactionDto {
   date: Date;
 
   @IsNotEmpty()
-  @IsMongoId()
-  userId: string;
+  @IsString()
+  time: string;
 }

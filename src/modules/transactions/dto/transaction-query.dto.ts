@@ -1,6 +1,7 @@
 import { IsEnum, IsOptional, IsDate, IsMongoId } from 'class-validator';
-import { TransactionType, Category } from '../entities/transaction.entity';
+import { TransactionType} from '../entities/transaction.entity';
 import { Type } from 'class-transformer';
+import { Types } from 'mongoose';
 
 export class TransactionQueryDto {
   @IsOptional()
@@ -8,8 +9,12 @@ export class TransactionQueryDto {
   type?: TransactionType;
 
   @IsOptional()
-  @IsEnum(Category)
-  category?: Category;
+  @IsMongoId()
+  category_id?: Types.ObjectId;
+
+  @IsOptional()
+  @IsMongoId()
+  paymentMethod_id?: Types.ObjectId;
 
   @IsOptional()
   @Type(() => Date)
@@ -20,10 +25,6 @@ export class TransactionQueryDto {
   @Type(() => Date)
   @IsDate()
   endDate?: Date;
-
-  @IsOptional()
-  @IsMongoId()
-  userId?: string;
 
   @IsOptional()
   page?: number = 1;
